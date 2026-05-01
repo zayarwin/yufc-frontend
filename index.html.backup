@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yangon United FC | Official Website</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        yufc: {
+                            green: '#00845A',
+                            white: '#FFFFFF',
+                            black: '#1A1A1A',
+                            teal: '#48C78E',
+                            darkGray: '#242424'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        head: ['Outfit', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@500;700;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <style>
+        body { background-color: #1A1A1A; color: #FFFFFF; font-family: 'Inter', sans-serif; overflow-x: hidden; }
+        h1, h2, h3, h4, h5, h6, .outfit { font-family: 'Outfit', sans-serif; }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #1A1A1A; }
+        ::-webkit-scrollbar-thumb { background: #00845A; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #48C78E; }
+        .glass { background: rgba(26, 26, 26, 0.85); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(255, 255, 255, 0.05); }
+        .card-glass { background: rgba(36, 36, 36, 0.7); backdrop-filter: blur(8px); border: 1px solid rgba(255, 255, 255, 0.08); transition: transform 0.3s ease, box-shadow 0.3s ease; }
+        .card-glass:hover { transform: translateY(-5px); box-shadow: 0 10px 25px -5px rgba(0, 132, 90, 0.15); border-color: rgba(72, 199, 142, 0.3); }
+        .hero-pattern { background-image: url('https://images.unsplash.com/photo-1518605368461-1ee7e1656f2f?q=80&w=2000&auto=format&fit=crop'); background-size: cover; background-position: center; }
+        .hero-overlay { background: linear-gradient(to right, rgba(26,26,26,0.95) 0%, rgba(26,26,26,0.7) 50%, rgba(26,26,26,0.4) 100%); }
+    </style>
+</head>
+<body class="antialiased selection:bg-yufc-green selection:text-white">
+<div id="app" class="flex flex-col min-h-screen">
+    
+    <!-- Navbar -->
+    <nav class="fixed w-full top-0 z-50 glass px-4 md:px-8 py-4 flex justify-between items-center">
+        <div class="flex items-center gap-3 cursor-pointer group" @click="currentView = 'home'">
+            <div class="w-12 h-12 bg-yufc-green rounded-full flex items-center justify-center border-2 border-yufc-teal shadow-[0_0_15px_rgba(72,199,142,0.3)] group-hover:scale-105 transition-transform">
+                <span class="outfit font-bold text-white text-sm">YUFC</span>
+            </div>
+            <span class="outfit font-black text-2xl tracking-wider uppercase text-white hidden sm:block">Yangon<span class="text-yufc-green">United</span></span>
+        </div>
+        
+        <div class="hidden lg:flex gap-6 items-center outfit font-semibold text-[15px]">
+            <button v-for="nav in navLinks" :key="nav.id" @click="currentView = nav.id" 
+               class="relative text-gray-300 hover:text-white py-2 uppercase tracking-wide group"
+               :class="{'text-yufc-teal': currentView === nav.id}">
+                {{ nav.label }}
+            </button>
+        </div>
+
+        <div class="flex gap-4 items-center">
+            <button @click="currentView = 'admin'" class="p-2 text-gray-400 hover:text-white" title="Staff Portal">
+                <i class="ph ph-shield-check text-2xl"></i>
+            </button>
+            <button @click="currentView = 'store'" class="bg-yufc-green hover:bg-yufc-teal text-white px-6 py-2.5 rounded-full font-bold outfit uppercase tracking-wide shadow-lg shadow-yufc-green/30 flex items-center gap-2">
+                <i class="ph ph-shopping-cart-simple text-lg"></i> Shop
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-grow pt-20 pb-16">
+        
+        <!-- HOME VIEW -->
+        <div v-show="currentView === 'home'">
+            <div class="relative h-[80vh] w-full hero-pattern">
+                <div class="absolute inset-0 hero-overlay flex items-center">
+                    <div class="px-8 md:px-16 w-full max-w-7xl mx-auto">
+                        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-yufc-teal/50 bg-yufc-green/20 text-yufc-teal mb-6">
+                            <span class="w-2 h-2 rounded-full bg-yufc-teal animate-pulse"></span>
+                            <span class="font-semibold text-sm uppercase tracking-wider">Next Match: 2 Days</span>
+                        </div>
+                        <h1 class="text-5xl md:text-7xl font-black outfit uppercase tracking-tight leading-none mb-4">
+                            Lions of <br /> <span class="text-transparent bg-clip-text bg-gradient-to-r from-yufc-green to-yufc-teal">Yangon</span>
+                        </h1>
+                        <p class="text-gray-300 max-w-xl text-lg mb-8 border-l-4 border-yufc-green pl-4">Experience the pride, passion, and power of Yangon United FC. Get your tickets, book our premier sports complex, and gear up.</p>
+                        <div class="flex flex-wrap gap-4">
+                            <button @click="currentView = 'booking'" class="bg-yufc-green text-white px-8 py-3.5 rounded font-bold outfit uppercase flex items-center gap-2 hover:bg-yufc-teal">
+                                Book YUSC <i class="ph ph-calendar-plus text-xl"></i>
+                            </button>
+                            <button class="bg-transparent border-2 border-white text-white px-8 py-3.5 rounded font-bold outfit uppercase hover:bg-white hover:text-black">
+                                Buy Tickets
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Players Preview -->
+            <div class="max-w-7xl mx-auto px-8 py-16">
+                <div class="flex justify-between items-end mb-10 border-b border-gray-800 pb-4">
+                    <h2 class="text-3xl font-black outfit uppercase tracking-wide">Featured <span class="text-yufc-green">Squad</span></h2>
+                    <button @click="currentView = 'players'" class="text-yufc-teal flex items-center gap-1 font-semibold">View All <i class="ph ph-arrow-right"></i></button>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 xl:grid-cols-4 gap-6">
+                    <div v-for="player in players.slice(0,4)" :key="player.no" class="card-glass rounded-xl overflow-hidden relative group cursor-pointer">
+                        <div class="h-64 bg-gray-800 flex items-end justify-center pt-8">
+                            <!-- Placeholder Player Image Icon -->
+                            <i class="ph-fill ph-user text-9xl text-gray-700"></i>
+                        </div>
+                        <div class="p-5">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <h3 class="font-bold text-xl">{{ player.name }}</h3>
+                                    <p class="text-yufc-teal text-sm mt-1">{{ player.pos }}</p>
+                                </div>
+                                <span class="text-3xl font-black text-gray-700 outfit">{{ player.no }}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- STORE VIEW -->
+        <div v-show="currentView === 'store'" class="max-w-7xl mx-auto px-8 pt-8">
+            <h2 class="text-4xl font-black outfit uppercase mb-2">YUFC <span class="text-yufc-green">Megastore</span></h2>
+            <p class="text-gray-400 mb-10">Official kits, training wear, and accessories.</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="card-glass rounded-xl p-6 text-center">
+                    <div class="w-full h-48 bg-gray-800 rounded-lg flex items-center justify-center mb-6 border border-yufc-green">
+                        <i class="ph-fill ph-t-shirt text-7xl text-yufc-green"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Home Jersey 25/26</h3>
+                    <p class="text-yufc-teal font-bold text-xl mb-4">45,000 MMK</p>
+                    <button class="w-full bg-white text-black font-bold py-2 rounded hover:bg-gray-200">Add to Cart</button>
+                </div>
+                <div class="card-glass rounded-xl p-6 text-center">
+                    <div class="w-full h-48 bg-gray-800 rounded-lg flex items-center justify-center mb-6">
+                        <i class="ph-fill ph-t-shirt text-7xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Away Kit 25/26</h3>
+                    <p class="text-yufc-teal font-bold text-xl mb-4">45,000 MMK</p>
+                    <button class="w-full bg-white text-black font-bold py-2 rounded hover:bg-gray-200">Add to Cart</button>
+                </div>
+                <div class="card-glass rounded-xl p-6 text-center">
+                    <div class="w-full h-48 bg-gray-800 rounded-lg flex items-center justify-center mb-6">
+                        <i class="ph-fill ph-shirt-folded text-7xl text-gray-400"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Staff Polo Shirt</h3>
+                    <p class="text-yufc-teal font-bold text-xl mb-4">8,500 MMK</p>
+                    <button class="w-full bg-white text-black font-bold py-2 rounded hover:bg-gray-200">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- BOOKING VIEW -->
+        <div v-show="currentView === 'booking'" class="max-w-4xl mx-auto px-8 pt-8">
+            <h2 class="text-4xl font-black outfit uppercase mb-2">YUSC <span class="text-yufc-green">Sports Ground</span></h2>
+            <p class="text-gray-400 mb-10">Book top-tier facilities for Futsal, Basketball, and more.</p>
+
+            <div class="card-glass rounded-2xl p-8">
+                <!-- Step 1: Form -->
+                <div v-if="bookingStep === 1">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-400 mb-2">Select Sport</label>
+                            <select v-model="bookingForm.sport" class="w-full bg-yufc-darkGray border border-gray-700 rounded p-3 text-white focus:outline-none focus:border-yufc-green">
+                                <option>Futsal Court 1</option>
+                                <option>Basketball Court</option>
+                                <option>Badminton</option>
+                                <option>Tennis Court</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-400 mb-2">Date & Time</label>
+                            <input type="datetime-local" v-model="bookingForm.datetime" class="w-full bg-yufc-darkGray border border-gray-700 rounded p-3 text-white focus:outline-none focus:border-yufc-green">
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="block text-sm font-semibold text-gray-400 mb-2">Email Address (for receipt)</label>
+                            <input type="email" v-model="bookingForm.email" placeholder="fan@gmail.com" class="w-full bg-yufc-darkGray border border-gray-700 rounded p-3 text-white focus:outline-none focus:border-yufc-green">
+                        </div>
+                    </div>
+                    <button @click="proceedToPayment" class="w-full bg-yufc-green hover:bg-yufc-teal text-white font-bold py-4 rounded transition-all outfit text-lg">
+                        Proceed to Payment
+                    </button>
+                </div>
+
+                <!-- Step 2: KBZPay QR -->
+                <div v-else-if="bookingStep === 2" class="text-center">
+                    <div class="mb-4 inline-block bg-white p-4 rounded-xl">
+                        <!-- Mock QR Code -->
+                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=KBZPay_Mock_12345" alt="KBZPay QR" class="w-48 h-48">
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2">Scan to Pay via KBZPay</h3>
+                    <p class="text-gray-400 mb-6">Amount: 30,000 MMK<br/>Ref: {{ txId }}</p>
+                    
+                    <button @click="confirmPayment" class="bg-yufc-green hover:bg-yufc-teal text-white px-8 py-3 rounded font-bold transition-all">
+                        I have completed the payment
+                    </button>
+                </div>
+
+                <!-- Step 3: Success -->
+                <div v-else-if="bookingStep === 3" class="text-center py-8">
+                    <i class="ph-fill ph-check-circle text-6xl text-yufc-green mb-4"></i>
+                    <h3 class="text-3xl font-black outfit text-yufc-green mb-2">Booking Confirmed!</h3>
+                    <p class="text-gray-300">Your reservation for {{ bookingForm.sport }} is complete. Check your email for the PDF invoice and entry QR code.</p>
+                    <button @click="bookingStep = 1" class="mt-8 border border-white text-white hover:bg-white hover:text-black px-6 py-2 rounded transition-all">
+                        Book Another Session
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </main>
+</div>
+
+<script>
+const { createApp } = Vue;
+
+createApp({
+    data() {
+        return {
+            currentView: 'home',
+            navLinks: [
+                {id: 'home', label: 'Home'},
+                {id: 'news', label: 'News'},
+                {id: 'tv', label: 'YUFC TV'},
+                {id: 'players', label: 'First Team'},
+                {id: 'classes', label: 'Training'},
+                {id: 'booking', label: 'YUSC Booking'},
+            ],
+            players: [
+                { no: 4, name: 'David Htan (C)', pos: 'Defender' },
+                { no: 77, name: 'Maung Maung Lwin', pos: 'Midfielder' },
+                { no: 11, name: 'Oakkar Naing', pos: 'Forward' },
+                { no: 12, name: 'Blamo Weah', pos: 'Forward' },
+                { no: 15, name: 'Asano Shuto', pos: 'Defender' },
+                { no: 75, name: 'San Set Naing', pos: 'Goalkeeper' }
+            ],
+            bookingStep: 1,
+            bookingForm: { sport: 'Futsal Court 1', datetime: '', email: '' },
+            txId: ''
+        }
+    },
+    methods: {
+        proceedToPayment() {
+            if(!this.bookingForm.email || !this.bookingForm.datetime) return alert('Fill all fields');
+            this.txId = 'TXN-' + Math.floor(Math.random() * 1000000);
+            this.bookingStep = 2;
+        },
+        confirmPayment() {
+            setTimeout(() => {
+                this.bookingStep = 3;
+            }, 800);
+        }
+    }
+}).mount('#app');
+</script>
+</body>
+</html>
